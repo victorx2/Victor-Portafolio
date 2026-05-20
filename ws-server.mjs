@@ -51,19 +51,19 @@ wss.on("connection", (ws) => {
         // Enviar estado actual solo a este cliente
         ws.send(JSON.stringify({ type: "state", ...state }));
         broadcast();
-        console.log(`✅ ${new Date().toLocaleTimeString()}  vid:${vid.slice(0,8)}…  visitantes:${sessions.size}`);
+        console.log(`[WS] ${new Date().toLocaleTimeString()}  vid:${vid.slice(0, 8)}…  visitantes:${sessions.size}`);
       }
 
       if (msg.type === "follow") {
         state.followers += 1;
         broadcast();
-        console.log(`❤️  seguidores:${state.followers}`);
+        console.log(`[WS] follow  seguidores:${state.followers}`);
       }
 
       if (msg.type === "unfollow") {
         state.followers = Math.max(0, state.followers - 1);
         broadcast();
-        console.log(`💔 seguidores:${state.followers}`);
+        console.log(`[WS] unfollow  seguidores:${state.followers}`);
       }
     } catch { /* ignorar */ }
   });
@@ -73,7 +73,7 @@ wss.on("connection", (ws) => {
       sessions.delete(vid);
       state.visitors = sessions.size;
       broadcast();
-      console.log(`❌ ${new Date().toLocaleTimeString()}  vid:${vid.slice(0,8)}…  visitantes:${sessions.size}`);
+      console.log(`[WS] close ${new Date().toLocaleTimeString()}  vid:${vid.slice(0, 8)}…  visitantes:${sessions.size}`);
     }
   });
 
@@ -85,5 +85,5 @@ wss.on("connection", (ws) => {
   });
 });
 
-console.log(`\n🔌 WebSocket en ws://localhost:${PORT}`);
-console.log(`🔑 token: ${TOKEN.slice(0, 8)}…\n`);
+console.log(`\n[WS] WebSocket en ws://localhost:${PORT}`);
+console.log(`[WS] token: ${TOKEN.slice(0, 8)}…\n`);

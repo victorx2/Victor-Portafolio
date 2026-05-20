@@ -72,7 +72,7 @@ function FlipCard({
 export default function ServicesWidget() {
   return (
     <motion.aside
-      initial={{ opacity: 0, x: 10 }}
+      initial={false}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.4, delay: 0.2 }}
       className="rounded-xl border border-[var(--card-border)] bg-[var(--card)]/80 backdrop-blur-xl p-5 shadow-xl shadow-black/20"

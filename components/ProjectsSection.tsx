@@ -8,7 +8,7 @@ import { iconProps, sectionCardClassName, viewportOnce } from "@/lib/ui";
 export default function ProjectsSection() {
   return (
     <motion.section
-      initial={{ opacity: 0, y: 10 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={viewportOnce}
       transition={{ duration: 0.4 }}

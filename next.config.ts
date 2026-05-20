@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
-  devIndicators: false,  // Oculta el badge de Next.js en la esquina inferior izquierda
+  devIndicators: false,
+  turbopack: {
+    root: projectRoot,
+  },
 };
 
 export default nextConfig;

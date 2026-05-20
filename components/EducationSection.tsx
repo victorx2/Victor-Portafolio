@@ -8,7 +8,7 @@ import { iconProps, sectionCardClassName, viewportOnce } from "@/lib/ui";
 export default function EducationSection() {
   return (
     <motion.section
-      initial={{ opacity: 0, y: 10 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={viewportOnce}
       transition={{ duration: 0.4 }}
@@ -17,7 +17,7 @@ export default function EducationSection() {
       <div className="flex items-center gap-2">
         <GraduationCap {...iconProps} className="h-5 w-5 text-[var(--accent)]" />
         <h3 className="text-lg font-semibold text-[var(--foreground)]" style={{ fontFamily: "var(--font-plus-jakarta)" }}>
-          Educación
+          Educación 
         </h3>
       </div>
       <ul className="mt-4 space-y-3">

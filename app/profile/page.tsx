@@ -17,6 +17,7 @@ import {
   Database,
   Bot,
   Cloud,
+  TrendingUp,
   CheckCircle2,
   Calendar,
   ChevronRight,
@@ -46,6 +47,7 @@ const iconMap: Record<string, React.ElementType> = {
   Cloud,
   Building2,
   Briefcase,
+  TrendingUp,
 };
 
 export default function ProfilePage() {
@@ -60,7 +62,7 @@ export default function ProfilePage() {
 
         {/* Botón volver */}
         <motion.div
-          initial={{ opacity: 0, x: -16 }}
+          initial={false}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.3 }}
           className="mb-6"
@@ -76,7 +78,7 @@ export default function ProfilePage() {
 
         {/* ─── HERO CARD ─── */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="overflow-hidden rounded-2xl border border-[var(--card-border)] bg-[var(--card)]/90 backdrop-blur-xl shadow-2xl shadow-black/40"
@@ -188,7 +190,7 @@ export default function ProfilePage() {
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={totalFollowers}
-                    initial={{ opacity: 0, y: -6 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.25 }}
@@ -206,7 +208,7 @@ export default function ProfilePage() {
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={activeVisitors}
-                    initial={{ opacity: 0, y: -6 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.25 }}
@@ -251,7 +253,7 @@ export default function ProfilePage() {
 
             {/* Contacto */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.1 }}
               className="rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-lg shadow-black/20"
@@ -315,7 +317,7 @@ export default function ProfilePage() {
 
             {/* Skills rápido */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.15 }}
               className="rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-lg shadow-black/20"
@@ -344,7 +346,7 @@ export default function ProfilePage() {
 
             {/* Educación */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.2 }}
               className="rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-lg shadow-black/20"
@@ -382,7 +384,7 @@ export default function ProfilePage() {
 
             {/* Acerca de */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.1 }}
               className="rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 backdrop-blur-xl p-6 shadow-lg shadow-black/20"
@@ -410,7 +412,7 @@ export default function ProfilePage() {
 
             {/* Experiencia */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.15 }}
               className="rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 backdrop-blur-xl p-6 shadow-lg shadow-black/20"
@@ -465,7 +467,7 @@ export default function ProfilePage() {
 
             {/* Servicios */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.2 }}
               className="rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 backdrop-blur-xl p-6 shadow-lg shadow-black/20"
@@ -496,7 +498,7 @@ export default function ProfilePage() {
 
             {/* CTA final */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.25 }}
               className="relative overflow-hidden rounded-xl border border-[var(--accent)]/30 bg-gradient-to-br from-[var(--accent)]/15 via-[var(--card)] to-[var(--card)] p-6 text-center shadow-lg shadow-black/20"

@@ -8,7 +8,7 @@ import { Cpu } from "lucide-react";
 export default function SkillSection() {
   return (
     <motion.section
-      initial={{ opacity: 0, y: 10 }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={viewportOnce}
       transition={{ duration: 0.4 }}

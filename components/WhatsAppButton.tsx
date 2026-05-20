@@ -374,11 +374,11 @@ export default function WhatsAppButton() {
 
           <AnimatePresence mode="wait">
             {fanOpen || active ? (
-              <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
+              <motion.span key="x" initial={false} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
                 <X className="h-6 w-6 text-white" strokeWidth={2} />
               </motion.span>
             ) : (
-              <motion.span key="msg" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
+              <motion.span key="msg" initial={false} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
                 <MessageCircle className="h-6 w-6 text-white" strokeWidth={1.5} />
               </motion.span>
             )}

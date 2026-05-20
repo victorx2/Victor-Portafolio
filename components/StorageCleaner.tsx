@@ -22,7 +22,7 @@ export default function StorageCleaner() {
     ssKeys.forEach((k) => sessionStorage.removeItem(k));
 
     if (lsKeys.length > 0 || ssKeys.length > 0) {
-      console.log(`🧹 Storage limpiado: ${[...lsKeys, ...ssKeys].join(", ")}`);
+      console.log(`Storage limpiado: ${[...lsKeys, ...ssKeys].join(", ")}`);
     }
   }, []);
 

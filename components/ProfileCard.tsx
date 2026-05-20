@@ -18,15 +18,13 @@ import { iconProps } from "@/lib/ui";
 import Link from "next/link";
 import { useRealtime } from "@/hooks/useRealtime";
 
-const iconMap = { Users, UserPlus, Eye };
-
 export default function ProfileCard() {
   const { activeVisitors, totalFollowers, isConnected, hasFollowed, toggleFollow } =
     useRealtime();
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
       className="overflow-hidden rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 backdrop-blur-xl shadow-xl shadow-black/30"
@@ -111,7 +109,7 @@ export default function ProfileCard() {
             <AnimatePresence mode="wait">
               <motion.span
                 key={totalFollowers}
-                initial={{ opacity: 0, y: -6 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 6 }}
                 transition={{ duration: 0.25 }}
@@ -129,7 +127,7 @@ export default function ProfileCard() {
             <AnimatePresence mode="wait">
               <motion.span
                 key={activeVisitors}
-                initial={{ opacity: 0, y: -6 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 6 }}
                 transition={{ duration: 0.25 }}

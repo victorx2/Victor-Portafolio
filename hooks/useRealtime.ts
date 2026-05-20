@@ -106,17 +106,22 @@ export function useRealtime(): RealtimeState {
   const [hasFollowed, setHasFollowed] = useState(false);
 
   useEffect(() => {
-    // Limpiar claves obsoletas y leer estado de "seguir"
     clearOldKeys();
-    setHasFollowed(localStorage.getItem(KEY_FOLLOW) === "1");
+    queueMicrotask(() => {
+      setHasFollowed(localStorage.getItem(KEY_FOLLOW) === "1");
+    });
   }, []);
 
   useEffect(() => {
     const fn: Listener = (s) => setSnap({ ...s });
     listeners.add(fn);
     connectWS();
-    setSnap({ ...gState });
-    return () => { listeners.delete(fn); };
+    queueMicrotask(() => {
+      setSnap({ ...gState });
+    });
+    return () => {
+      listeners.delete(fn);
+    };
   }, []);
 
   const toggleFollow = useCallback(() => {

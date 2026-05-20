@@ -11,7 +11,7 @@ export default function ExperienceSection() {
   return (
     <motion.section
       variants={staggerContainer}
-      initial="hidden"
+      initial={false}
       whileInView="show"
       viewport={viewportOnce}
       className={sectionCardClassName}
