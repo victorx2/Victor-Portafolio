@@ -28,9 +28,14 @@ export default function ProjectsSection() {
           >
             <FolderGit2 {...iconProps} className="h-5 w-5 shrink-0 text-[var(--accent)]" />
             <div>
-              <p className="font-medium text-[var(--foreground)] text-sm">
-                {proj.name}
-              </p>
+              <div className="flex flex-wrap items-baseline gap-2">
+                <p className="font-medium text-[var(--foreground)] text-sm">
+                  {proj.name}
+                </p>
+                {"period" in proj && proj.period ? (
+                  <span className="text-[10px] text-[var(--muted)]">{proj.period}</span>
+                ) : null}
+              </div>
               <p className="text-xs text-[var(--muted)]">{proj.description}</p>
             </div>
           </li>

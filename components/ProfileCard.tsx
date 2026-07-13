@@ -11,8 +11,12 @@ import {
   ChevronRight,
   Wifi,
   WifiOff,
+  Instagram,
+  Youtube,
+  Facebook,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import { profile, contact } from "@/lib/data";
 import { iconProps } from "@/lib/ui";
 import Link from "next/link";
@@ -34,8 +38,21 @@ export default function ProfileCard() {
       <div className="relative px-4 pb-4">
         {/* Avatar */}
         <div className="-mt-12 flex justify-center">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-[var(--card)] bg-[var(--background)] text-xl font-bold text-[var(--accent)] ring-2 ring-[var(--accent)]/30">
-            VC
+          <div className="relative h-20 w-20 overflow-hidden rounded-full border-2 border-[var(--card)] bg-[var(--background)] ring-2 ring-[var(--accent)]/30">
+            {profile.avatar ? (
+              <Image
+                src={profile.avatar}
+                alt={profile.name}
+                fill
+                sizes="80px"
+                className="object-cover"
+                priority
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-xl font-bold text-[var(--accent)]">
+                VC
+              </div>
+            )}
           </div>
         </div>
 
@@ -152,7 +169,7 @@ export default function ProfileCard() {
           </span>
         </div>
 
-        {/* Links: LinkedIn, Email, GitHub */}
+        {/* Links sociales */}
         <div className="mt-3 flex flex-wrap justify-center gap-3 border-t border-[var(--border)] pt-3">
           <Link
             href={contact.linkedin}
@@ -178,6 +195,42 @@ export default function ProfileCard() {
           >
             <Github {...iconProps} className="h-3.5 w-3.5" />
             GitHub
+          </Link>
+          <Link
+            href={contact.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+          >
+            <Phone {...iconProps} className="h-3.5 w-3.5" />
+            WhatsApp
+          </Link>
+          <Link
+            href={contact.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+          >
+            <Instagram {...iconProps} className="h-3.5 w-3.5" />
+            IG
+          </Link>
+          <Link
+            href={contact.youtube}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+          >
+            <Youtube {...iconProps} className="h-3.5 w-3.5" />
+            YT
+          </Link>
+          <Link
+            href={contact.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-xs text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+          >
+            <Facebook {...iconProps} className="h-3.5 w-3.5" />
+            FB
           </Link>
         </div>
       </div>

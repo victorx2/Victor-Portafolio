@@ -15,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Víctor Carrillo | Full Stack Engineer & AI Automation Specialist",
+  title: "Víctor Carrillo | Arquitecto de Sistemas y Automatización",
   description:
-    "Transformo procesos empresariales mediante arquitectura de software robusta (Next.js/PHP) e integración de IA de vanguardia. Full Stack Engineer & AI Automation Specialist.",
+    "Diseño y despliego sistemas ERP/CRM/IA que eliminan trabajo manual y cuellos de botella operativos. HOSAI · VIC-ARX. Contratos largos · Remote.",
 };
 
 export default function RootLayout({

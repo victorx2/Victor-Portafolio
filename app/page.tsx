@@ -2,9 +2,12 @@ import Navbar from "@/components/Navbar";
 import ProfileCard from "@/components/ProfileCard";
 import AboutSection from "@/components/AboutSection";
 import ExperienceSection from "@/components/ExperienceSection";
+import MetricsSection from "@/components/MetricsSection";
 import SkillSection from "@/components/SkillSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import EducationSection from "@/components/EducationSection";
+import AvailabilitySection from "@/components/AvailabilitySection";
+import AlliancesSection from "@/components/AlliancesSection";
 import ServicesWidget from "@/components/ServicesWidget";
 
 export default function Home() {
@@ -24,9 +27,12 @@ export default function Home() {
           <div className="space-y-6 lg:col-span-5 xl:col-span-6" suppressHydrationWarning>
             <AboutSection />
             <ExperienceSection />
+            <MetricsSection />
             <SkillSection />
             <ProjectsSection />
             <EducationSection />
+            <AlliancesSection />
+            <AvailabilitySection />
           </div>
 
           {/* Columna derecha: servicios (Flip Cards) */}

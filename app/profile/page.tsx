@@ -25,9 +25,18 @@ import {
   Eye,
   Wifi,
   WifiOff,
+  Cpu,
+  Instagram,
+  Youtube,
+  Facebook,
+  Signal,
+  Factory,
+  ShoppingBag,
+  Handshake,
 } from "lucide-react";
 import { useRealtime } from "@/hooks/useRealtime";
 import { AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import {
   profile,
   contact,
@@ -36,6 +45,9 @@ import {
   skillCategories,
   services,
   about,
+  availability,
+  highlightSkills,
+  alliances,
 } from "@/lib/data";
 import { iconProps } from "@/lib/ui";
 import Navbar from "@/components/Navbar";
@@ -48,6 +60,11 @@ const iconMap: Record<string, React.ElementType> = {
   Building2,
   Briefcase,
   TrendingUp,
+  Cpu,
+  GraduationCap,
+  Factory,
+  ShoppingBag,
+  MapPin,
 };
 
 export default function ProfilePage() {
@@ -99,7 +116,7 @@ export default function ProfilePage() {
             {/* Badge "Disponible" */}
             <div className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 backdrop-blur-sm">
               <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-              <span className="text-xs font-medium text-emerald-400">Disponible para oportunidades</span>
+              <span className="text-xs font-medium text-emerald-400">{availability.status}</span>
             </div>
           </div>
 
@@ -108,8 +125,21 @@ export default function ProfilePage() {
             {/* Avatar */}
             <div className="-mt-14 flex items-end justify-between">
               <div className="relative">
-                <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-[var(--card)] bg-[var(--background)] text-2xl font-bold text-[var(--accent)] ring-2 ring-[var(--accent)]/40 shadow-lg shadow-[var(--accent)]/20">
-                  VC
+                <div className="relative h-24 w-24 overflow-hidden rounded-full border-4 border-[var(--card)] bg-[var(--background)] ring-2 ring-[var(--accent)]/40 shadow-lg shadow-[var(--accent)]/20">
+                  {profile.avatar ? (
+                    <Image
+                      src={profile.avatar}
+                      alt={profile.name}
+                      fill
+                      sizes="96px"
+                      className="object-cover"
+                      priority
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-2xl font-bold text-[var(--accent)]">
+                      VC
+                    </div>
+                  )}
                 </div>
                 <span className="absolute bottom-1 right-1 h-4 w-4 rounded-full border-2 border-[var(--card)] bg-emerald-400" />
               </div>
@@ -165,15 +195,19 @@ export default function ProfilePage() {
             <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-[var(--muted)]">
               <span className="flex items-center gap-1.5">
                 <MapPin {...iconProps} className="h-4 w-4 text-[var(--accent)]" />
-                Venezuela
+                {profile.location}
               </span>
               <span className="flex items-center gap-1.5">
                 <Building2 {...iconProps} className="h-4 w-4 text-[var(--accent)]" />
-                Rodaindustria C.A.
+                {profile.company}
               </span>
               <span className="flex items-center gap-1.5">
                 <GraduationCap {...iconProps} className="h-4 w-4 text-[var(--accent)]" />
-                Ingeniería en Sistemas
+                {profile.degree}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Signal {...iconProps} className="h-4 w-4 text-emerald-400" />
+                {profile.availability}
               </span>
             </div>
 
@@ -222,11 +256,11 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <span className="text-lg font-bold text-[var(--accent)]">3</span>
+                <span className="text-lg font-bold text-[var(--accent)]">{experiences.length}</span>
                 <span className="ml-1 text-xs text-[var(--muted)]">Experiencias</span>
               </div>
               <div>
-                <span className="text-lg font-bold text-[var(--accent)]">2</span>
+                <span className="text-lg font-bold text-[var(--accent)]">{education.length}</span>
                 <span className="ml-1 text-xs text-[var(--muted)]">Títulos</span>
               </div>
 
@@ -286,6 +320,20 @@ export default function ProfilePage() {
                 </li>
                 <li>
                   <a
+                    href={contact.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 text-sm text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+                  >
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)]/10 text-[var(--accent)]">
+                      <Phone className="h-4 w-4" strokeWidth={1.5} />
+                    </span>
+                    WhatsApp
+                    <ExternalLink className="ml-auto h-3 w-3 opacity-50" strokeWidth={1.5} />
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={contact.github}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -309,6 +357,48 @@ export default function ProfilePage() {
                       <Linkedin className="h-4 w-4" strokeWidth={1.5} />
                     </span>
                     LinkedIn
+                    <ExternalLink className="ml-auto h-3 w-3 opacity-50" strokeWidth={1.5} />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={contact.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 text-sm text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+                  >
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)]/10 text-[var(--accent)]">
+                      <Instagram className="h-4 w-4" strokeWidth={1.5} />
+                    </span>
+                    Instagram
+                    <ExternalLink className="ml-auto h-3 w-3 opacity-50" strokeWidth={1.5} />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={contact.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 text-sm text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+                  >
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)]/10 text-[var(--accent)]">
+                      <Youtube className="h-4 w-4" strokeWidth={1.5} />
+                    </span>
+                    YouTube
+                    <ExternalLink className="ml-auto h-3 w-3 opacity-50" strokeWidth={1.5} />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={contact.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 text-sm text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+                  >
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)]/10 text-[var(--accent)]">
+                      <Facebook className="h-4 w-4" strokeWidth={1.5} />
+                    </span>
+                    Facebook
                     <ExternalLink className="ml-auto h-3 w-3 opacity-50" strokeWidth={1.5} />
                   </a>
                 </li>
@@ -377,6 +467,28 @@ export default function ProfilePage() {
                 ))}
               </ul>
             </motion.div>
+
+            {/* Alianzas */}
+            <motion.div
+              initial={false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.25 }}
+              className="rounded-xl border border-[var(--card-border)] bg-[var(--card)]/90 backdrop-blur-xl p-5 shadow-lg shadow-black/20"
+            >
+              <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-[var(--accent)]">
+                <Handshake className="h-4 w-4" strokeWidth={1.5} />
+                Alianzas
+              </h2>
+              <ul className="space-y-3">
+                {alliances.map((item) => (
+                  <li key={item.name}>
+                    <p className="text-sm font-medium text-[var(--foreground)]">{item.name}</p>
+                    <p className="text-[10px] uppercase tracking-wide text-[var(--accent)]">{item.role}</p>
+                    <p className="mt-0.5 text-xs text-[var(--muted)]">{item.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
           </aside>
 
           {/* ── COLUMNA DERECHA ── */}
@@ -396,8 +508,7 @@ export default function ProfilePage() {
 
               {/* Aptitudes principales */}
               <div className="mt-5 flex flex-wrap gap-2 border-t border-[var(--border)] pt-4">
-                {["React.js", "PHP", "JavaScript", "MySQL", "AWS", "Cursor AI", "Kommo CRM", "Alegra"].map(
-                  (skill) => (
+                {highlightSkills.map((skill) => (
                     <span
                       key={skill}
                       className="flex items-center gap-1 rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/8 px-3 py-1 text-xs font-medium text-[var(--foreground)]"
@@ -405,8 +516,7 @@ export default function ProfilePage() {
                       <CheckCircle2 className="h-3 w-3 text-[var(--accent)]" strokeWidth={1.5} />
                       {skill}
                     </span>
-                  )
-                )}
+                  ))}
               </div>
             </motion.div>
 
@@ -423,6 +533,10 @@ export default function ProfilePage() {
               <div className="space-y-0">
                 {experiences.map((exp, i) => {
                   const Icon = iconMap[exp.icon] ?? Briefcase;
+                  const logo =
+                    "logos" in exp && Array.isArray(exp.logos) && exp.logos.length > 0
+                      ? exp.logos[0]
+                      : undefined;
                   const isLast = i === experiences.length - 1;
                   return (
                     <div key={exp.company} className="relative flex gap-4">
@@ -430,10 +544,21 @@ export default function ProfilePage() {
                       {!isLast && (
                         <div className="absolute left-4 top-10 h-full w-px bg-gradient-to-b from-[var(--accent)]/30 to-transparent" />
                       )}
-                      {/* Icono */}
-                      <div className="z-10 mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--accent)]/30 bg-[var(--background)] text-[var(--accent)] shadow-sm">
-                        <Icon className="h-4 w-4" strokeWidth={1.5} />
-                      </div>
+                      {/* Logo del sistema (uno solo) */}
+                      {logo ? (
+                        <div className="z-10 mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-white p-0.5 shadow-sm">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={logo}
+                            alt={`Logo ${exp.company}`}
+                            className="h-7 w-7 object-contain"
+                          />
+                        </div>
+                      ) : (
+                        <div className="z-10 mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--accent)]/30 bg-[var(--background)] text-[var(--accent)] shadow-sm">
+                          <Icon className="h-4 w-4" strokeWidth={1.5} />
+                        </div>
+                      )}
                       {/* Contenido */}
                       <div className={`pb-8 ${isLast ? "pb-0" : ""}`}>
                         <div className="flex flex-wrap items-start justify-between gap-2">
@@ -504,12 +629,14 @@ export default function ProfilePage() {
               className="relative overflow-hidden rounded-xl border border-[var(--accent)]/30 bg-gradient-to-br from-[var(--accent)]/15 via-[var(--card)] to-[var(--card)] p-6 text-center shadow-lg shadow-black/20"
             >
               <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-[var(--accent)]/10 blur-2xl" />
-              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">¿Listo para colaborar?</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+                {availability.status}
+              </p>
               <h3 className="mt-2 text-xl font-bold text-[var(--foreground)]">
-                Hablemos sobre tu próximo proyecto
+                {availability.headline}
               </h3>
               <p className="mt-2 text-sm text-[var(--muted)]">
-                Disponible para proyectos freelance, posiciones Full Stack y consultorías de automatización.
+                {availability.cta} {availability.format}. {availability.model}. Respuesta {availability.response}.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
                 <a
@@ -518,6 +645,15 @@ export default function ProfilePage() {
                 >
                   <Mail className="h-4 w-4" strokeWidth={1.5} />
                   Enviar correo
+                </a>
+                <a
+                  href={contact.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-5 py-2.5 text-sm font-semibold text-[var(--accent)] transition-all hover:bg-[var(--accent)]/20"
+                >
+                  <Phone className="h-4 w-4" strokeWidth={1.5} />
+                  WhatsApp
                 </a>
                 <a
                   href={contact.linkedin}
