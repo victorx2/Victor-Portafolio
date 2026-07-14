@@ -11,6 +11,8 @@ import {
   Factory,
   ShoppingBag,
   MapPin,
+  ExternalLink,
+  Github,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { experiences } from "@/lib/data";
@@ -28,6 +30,16 @@ const iconMap = {
   ShoppingBag,
   MapPin,
 };
+
+type ExpItem = (typeof experiences)[number];
+
+function getDemoUrl(exp: ExpItem) {
+  return "demoUrl" in exp && typeof exp.demoUrl === "string" ? exp.demoUrl : undefined;
+}
+
+function getRepoUrl(exp: ExpItem) {
+  return "repoUrl" in exp && typeof exp.repoUrl === "string" ? exp.repoUrl : undefined;
+}
 
 export default function ExperienceSection() {
   return (
@@ -48,9 +60,11 @@ export default function ExperienceSection() {
             "logos" in exp && Array.isArray(exp.logos) && exp.logos.length > 0
               ? exp.logos[0]
               : undefined;
+          const demoUrl = getDemoUrl(exp);
+          const repoUrl = getRepoUrl(exp);
           return (
             <motion.li
-              key={exp.company}
+              key={`${exp.company}-${exp.period}`}
               variants={staggerItem}
               className="group rounded-lg border border-[var(--border)] bg-[var(--background)]/50 p-4 transition-all duration-300 hover:border-[var(--accent)]/25"
             >
@@ -90,6 +104,32 @@ export default function ExperienceSection() {
                       </li>
                     ))}
                   </ul>
+                  {(demoUrl || repoUrl) && (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {demoUrl ? (
+                        <a
+                          href={demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-2.5 py-1 text-xs font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent)]/20"
+                        >
+                          <ExternalLink {...iconProps} className="h-3.5 w-3.5" />
+                          Demo
+                        </a>
+                      ) : null}
+                      {repoUrl ? (
+                        <a
+                          href={repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)]"
+                        >
+                          <Github {...iconProps} className="h-3.5 w-3.5" />
+                          Código
+                        </a>
+                      ) : null}
+                    </div>
+                  )}
                 </div>
               </div>
             </motion.li>

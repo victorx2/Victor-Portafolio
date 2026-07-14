@@ -36,17 +36,34 @@ export const about = profile.summary;
 
 export const experiences = [
   {
-    company: "Axones Acarigua · Plásticos La Dinastía",
-    location: "Acarigua",
-    role: "Full Stack · Sistema Operativo de Planta",
-    period: "Jun 2026 – Jul 2026",
+    company: "Axones",
+    location: "Planta de Empaque Flexible",
+    role: "Full Stack · MES/ERP Architect",
+    period: "Abr 2026 – Presente",
     points: [
-      "MVP de planta para plástico: orden de producción → programación → mezcla (resina + MP) → almacén → extrusión → despacho (paletas) → reportes.",
-      "Monorepo FE/BE: React 19 + Vite + TypeScript + Tailwind | FastAPI/Python + MySQL (módulos espejo features ↔ modules).",
-      "Flujo de producción cableado en frontend; backend en construcción. UI en español. Alcance MVP (sin MES/PDFs salvo pedido).",
+      "Sistema de producción e inventario: API REST Laravel 12 + SPA React 19/TypeScript (PWA) con OT, tablero de programación y MES por área (impresión, laminación, corte, montaje, tintas).",
+      "Compras, almacén, despacho, reportes PDF/Excel, roles por área y alertas operativas con CI/CD continuo.",
+      "Demo pública en Cloudflare Pages + API en Render (entra en /; cold start 1–2 min). Resultado: MES/ERP operativo con recorrido de producto.",
+    ],
+    icon: "Cpu",
+    logos: ["/logos/axones.png"],
+    demoUrl: "https://axones.pages.dev/",
+    repoUrl: "https://github.com/victorx2/Axones",
+  },
+  {
+    company: "Plásticos La Dinastía",
+    location: "Acarigua · Demo en nube",
+    role: "Full Stack · Arquitecto de Sistemas",
+    period: "2026",
+    points: [
+      "Sistema operativo de planta (MVP): órdenes → programación → mezcla → extrusión → almacén → despacho → reportes.",
+      "Monorepo React 19 (Vite/TypeScript) + FastAPI (Python); SQLite en demo / MySQL en prod. Deploy Docker all-in-one en Render (nginx + API).",
+      "Demo pública sin login para validación comercial. Live: plasticos-la-disnatia.onrender.com (cold start ~1 min en free).",
     ],
     icon: "Factory",
-    logos: ["/logos/axones.png"],
+    logos: ["/logos/plasticos-dinastia.png"],
+    demoUrl: "https://plasticos-la-disnatia.onrender.com",
+    repoUrl: "https://github.com/victorx2/plasticos-la-disnatia",
   },
   {
     company: "Dynasty Marketing Agency",
@@ -60,19 +77,6 @@ export const experiences = [
     ],
     icon: "Code2",
     logos: ["/logos/dynasty.png"],
-  },
-  {
-    company: "Axones",
-    location: "Planta de Empaque Flexible · Dynasty Marketing",
-    role: "Full Stack · MES/ERP Architect",
-    period: "2026",
-    points: [
-      "API REST Laravel 12 + SPA React 19 (PWA): tablero de programación, OT, MES por áreas, compras, almacén, calidad, despacho y reportes PDF/Excel.",
-      "Asistente IA embebido (Anthropic API) y servidor MCP en Node.js; alertas en tiempo real vía SSE.",
-      "CI/CD con GitHub Actions, PHPUnit/Vitest y despliegue automatizado.",
-    ],
-    icon: "Cpu",
-    logos: ["/logos/axones.png"],
   },
   {
     company: "ADF Jewelry · Antonio Freita",
@@ -208,15 +212,20 @@ export const skillCategories = [
 
 export const projects = [
   {
-    name: "Axones Acarigua · Planta de Plástico",
+    name: "Axones — MES/ERP Planta de Empaque",
     description:
-      "MVP monorepo React 19 + FastAPI/MySQL: orden → mezcla → extrusión → despacho. FE cableado; BE en construcción.",
-    period: "Jun 2026 – Jul 2026",
+      "Laravel 12 + React 19 PWA: producción, MES por área, almacén y reportes. Demo en Cloudflare Pages + API Render.",
+    period: "Abr 2026 – Presente",
+    demoUrl: "https://axones.pages.dev/",
+    repoUrl: "https://github.com/victorx2/Axones",
   },
   {
-    name: "Axones MES/ERP · Empaque Flexible",
-    description: "Laravel 12 + React 19 PWA con asistente IA, MCP y alertas SSE.",
-    period: "2026",
+    name: "Plásticos La Dinastía — Operación de Planta",
+    description:
+      "MVP React 19 + FastAPI en Docker/Render. Flujo planta trazable; demo sin login (cold start ~1 min).",
+    period: "2026 · Acarigua",
+    demoUrl: "https://plasticos-la-disnatia.onrender.com",
+    repoUrl: "https://github.com/victorx2/plasticos-la-disnatia",
   },
   {
     name: "ADF Jewelry · Shopify Bijou",
@@ -342,9 +351,9 @@ export const metrics = [
     detail: "Axones · MES/ERP Empaque",
   },
   {
-    value: "1",
-    label: "MVP planta plástico (FE listo)",
-    detail: "Axones Acarigua · React + FastAPI",
+    value: "2",
+    label: "Demos de planta en vivo",
+    detail: "Axones Pages · Plásticos Render",
   },
   {
     value: "Excel→",
@@ -382,4 +391,6 @@ export const highlightSkills = [
   "MCP",
   "MySQL",
 ];
+
+
 

@@ -583,6 +583,32 @@ export default function ProfilePage() {
                             </li>
                           ))}
                         </ul>
+                        {("demoUrl" in exp && exp.demoUrl) || ("repoUrl" in exp && exp.repoUrl) ? (
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {"demoUrl" in exp && exp.demoUrl ? (
+                              <a
+                                href={exp.demoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-2.5 py-1 text-xs font-medium text-[var(--accent)] transition-colors hover:bg-[var(--accent)]/20"
+                              >
+                                <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} />
+                                Demo
+                              </a>
+                            ) : null}
+                            {"repoUrl" in exp && exp.repoUrl ? (
+                              <a
+                                href={exp.repoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1 text-xs font-medium text-[var(--muted)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)]"
+                              >
+                                <Github className="h-3.5 w-3.5" strokeWidth={1.5} />
+                                Código
+                              </a>
+                            ) : null}
+                          </div>
+                        ) : null}
                       </div>
                     </div>
                   );
