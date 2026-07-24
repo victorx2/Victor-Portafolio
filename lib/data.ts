@@ -66,6 +66,20 @@ export const experiences = [
     repoUrl: "https://github.com/victorx2/plasticos-la-disnatia",
   },
   {
+    company: "Repuestia",
+    location: "Venezuela · Demo Vercel",
+    role: "Full Stack · Directorio Automotriz",
+    period: "2026 – Presente",
+    points: [
+      "Directorio B2C/B2B de repuestos: búsqueda por código o nombre, filtro por estado y locales cercanos para contactar por llamada o WhatsApp (sin precios en plataforma).",
+      "Self-serve para repuesteros, catálogo por local, carga CSV y panel operador para importar locales y stock a granel.",
+      "Monorepo React 19 + TypeScript + Vite + Supabase (Auth, Postgres, RLS). Demo: repuestia-web.vercel.app",
+    ],
+    icon: "ShoppingBag",
+    demoUrl: "https://repuestia-web.vercel.app",
+    repoUrl: "https://github.com/victorx2/Repuestia",
+  },
+  {
     company: "Dynasty Marketing Agency",
     location: "dynastymarketinga.com",
     role: "Systems & Web Architect",
@@ -194,11 +208,11 @@ export const skillCategories = [
   },
   {
     name: "Infrastructure",
-    skills: ["Docker", "AWS", "Vercel", "Render", "Railway", "GitHub Actions", "Nginx"],
+    skills: ["Docker", "AWS", "Vercel", "Render", "Railway", "GitHub Actions", "Nginx", "Supabase"],
   },
   {
     name: "Data",
-    skills: ["MySQL", "MongoDB", "SQLAlchemy", "Mongoose", "Alembic"],
+    skills: ["MySQL", "MongoDB", "Postgres", "SQLAlchemy", "Mongoose", "Alembic"],
   },
   {
     name: "Automation & IA",
@@ -211,6 +225,14 @@ export const skillCategories = [
 ];
 
 export const projects = [
+  {
+    name: "Repuestia — Directorio de repuestos",
+    description:
+      "Busca por código/nombre, filtra por estado y contacta locales (tel/WhatsApp). React 19, Vite, Supabase, Vercel.",
+    period: "2026 – Presente",
+    demoUrl: "https://repuestia-web.vercel.app",
+    repoUrl: "https://github.com/victorx2/Repuestia",
+  },
   {
     name: "Axones — MES/ERP Planta de Empaque",
     description:
