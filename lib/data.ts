@@ -28,7 +28,7 @@ export const contact = {
   facebook: "https://facebook.com/VikProgramador",
   youtube: "https://youtube.com/@victorcarrillo8474",
   instagram: "https://instagram.com/vikprogramador",
-  portfolio: "https://victor-portafolio-swart.vercel.app/",
+  portfolio: "https://vikprogramador.vercel.app/",
   manifesto: "https://victorx2.github.io/Portafolio/",
 };
 
