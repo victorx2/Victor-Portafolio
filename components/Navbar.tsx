@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { Home, Users, Briefcase, MessageCircle } from "lucide-react";
+import { Home, Briefcase, FolderGit2, Mail } from "lucide-react";
 import { motion } from "framer-motion";
 import { iconPropsNav } from "@/lib/ui";
 
 const navItems = [
-  { href: "#inicio", label: "Inicio", icon: Home },
-  { href: "#red", label: "Mi Red", icon: Users },
-  { href: "#empleos", label: "Empleos", icon: Briefcase },
-  { href: "#mensajes", label: "Mensajes", icon: MessageCircle },
+  { href: "/", label: "Inicio", icon: Home },
+  { href: "/#experiencia", label: "Experiencia", icon: Briefcase },
+  { href: "/#proyectos", label: "Proyectos", icon: FolderGit2 },
+  { href: "/#contacto", label: "Contacto", icon: Mail },
 ];
 
 export default function Navbar() {
@@ -17,7 +17,7 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--card)]/80 backdrop-blur-xl shadow-lg shadow-black/20">
       <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4" suppressHydrationWarning>
         <Link
-          href="#"
+          href="/"
           className="flex items-center gap-2 font-semibold text-[var(--foreground)]"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--accent)]/20 text-sm font-bold text-[var(--accent)] ring-1 ring-[var(--accent)]/30">

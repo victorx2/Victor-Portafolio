@@ -21,10 +21,6 @@ import {
   CheckCircle2,
   Calendar,
   ChevronRight,
-  UserPlus,
-  Eye,
-  Wifi,
-  WifiOff,
   Cpu,
   Instagram,
   Youtube,
@@ -34,8 +30,6 @@ import {
   ShoppingBag,
   Handshake,
 } from "lucide-react";
-import { useRealtime } from "@/hooks/useRealtime";
-import { AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import {
   profile,
@@ -68,9 +62,6 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 export default function ProfilePage() {
-  const { activeVisitors, totalFollowers, isConnected, hasFollowed, toggleFollow } =
-    useRealtime();
-
   return (
     <div className="min-h-screen bg-[var(--background)] bg-grid-pattern">
       <Navbar />
@@ -146,23 +137,6 @@ export default function ProfilePage() {
 
               {/* Botones de acción */}
               <div className="flex flex-wrap items-center gap-2">
-                {/* Seguir / Dejar de seguir */}
-                <motion.button
-                  onClick={toggleFollow}
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.96 }}
-                  title={hasFollowed ? "Dejar de seguir" : "Seguir"}
-                  className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all ${
-                    hasFollowed
-                      ? "border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--accent)] hover:border-red-400/40 hover:bg-red-400/10 hover:text-red-400"
-                      : "border-[var(--accent)]/50 text-[var(--accent)] hover:bg-[var(--accent)]/10"
-                  }`}
-                >
-                  <UserPlus className="h-4 w-4" strokeWidth={1.5} />
-                  {hasFollowed ? "Siguiendo" : "Seguir"}
-                </motion.button>
-
-                {/* LinkedIn */}
                 <a
                   href={contact.linkedin}
                   target="_blank"
@@ -213,48 +187,6 @@ export default function ProfilePage() {
 
             {/* Stats row */}
             <div className="mt-5 flex flex-wrap items-center gap-6 border-t border-[var(--border)] pt-4">
-              {/* Seguidores LinkedIn (fijo) */}
-              <div>
-                <span className="text-lg font-bold text-[var(--accent)]">500+</span>
-                <span className="ml-1 text-xs text-[var(--muted)]">Seguidores</span>
-              </div>
-
-              {/* Siguiendo — tiempo real */}
-              <div className="flex items-baseline gap-1">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={totalFollowers}
-                    initial={false}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ duration: 0.25 }}
-                    className="text-lg font-bold text-[var(--accent)]"
-                  >
-                    {totalFollowers}
-                  </motion.span>
-                </AnimatePresence>
-                <span className="text-xs text-[var(--muted)]">Siguiendo</span>
-                <UserPlus className="h-3.5 w-3.5 text-[var(--accent)]" strokeWidth={1.5} />
-              </div>
-
-              {/* Visitas en vivo — tiempo real */}
-              <div className="flex items-baseline gap-1">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={activeVisitors}
-                    initial={false}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ duration: 0.25 }}
-                    className="text-lg font-bold text-emerald-400"
-                  >
-                    {activeVisitors}
-                  </motion.span>
-                </AnimatePresence>
-                <span className="text-xs text-[var(--muted)]">En vivo</span>
-                <Eye className="h-3.5 w-3.5 text-emerald-400" strokeWidth={1.5} />
-              </div>
-
               <div>
                 <span className="text-lg font-bold text-[var(--accent)]">{experiences.length}</span>
                 <span className="ml-1 text-xs text-[var(--muted)]">Experiencias</span>
@@ -262,18 +194,6 @@ export default function ProfilePage() {
               <div>
                 <span className="text-lg font-bold text-[var(--accent)]">{education.length}</span>
                 <span className="ml-1 text-xs text-[var(--muted)]">Títulos</span>
-              </div>
-
-              {/* Indicador WS */}
-              <div className="ml-auto flex items-center gap-1.5">
-                {isConnected ? (
-                  <Wifi className="h-3.5 w-3.5 text-emerald-400" strokeWidth={1.5} />
-                ) : (
-                  <WifiOff className="h-3.5 w-3.5 text-[var(--muted)]" strokeWidth={1.5} />
-                )}
-                <span className="text-[10px] text-[var(--muted)]">
-                  {isConnected ? "En tiempo real" : "Reconectando..."}
-                </span>
               </div>
             </div>
           </div>
@@ -659,10 +579,10 @@ export default function ProfilePage() {
                 {availability.status}
               </p>
               <h3 className="mt-2 text-xl font-bold text-[var(--foreground)]">
-                {availability.headline}
+                ¿Hablamos de tu proyecto?
               </h3>
               <p className="mt-2 text-sm text-[var(--muted)]">
-                {availability.cta} {availability.format}. {availability.model}. Respuesta {availability.response}.
+                {availability.askFor}
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
                 <a

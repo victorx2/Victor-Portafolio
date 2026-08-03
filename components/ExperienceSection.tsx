@@ -44,6 +44,7 @@ function getRepoUrl(exp: ExpItem) {
 export default function ExperienceSection() {
   return (
     <motion.section
+      id="experiencia"
       variants={staggerContainer}
       initial={false}
       whileInView="show"

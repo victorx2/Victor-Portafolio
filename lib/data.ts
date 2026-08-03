@@ -36,14 +36,28 @@ export const about = profile.summary;
 
 export const experiences = [
   {
+    company: "Repuestia",
+    location: "Venezuela · Demo en Vercel",
+    role: "Full Stack · Directorio Automotriz",
+    period: "2026 – Presente",
+    points: [
+      "Qué hice: Desarrollé un directorio web interactivo para la búsqueda y localización de autopartes y repuestos.",
+      "Retos y Soluciones: Implementé un motor de búsqueda instantánea por código y nombre, sistema de filtrado geográfico por estado y enlaces directos de contacto (teléfono y WhatsApp) con los locales.",
+      "Stack: React 19, Vite, Supabase, Vercel.",
+    ],
+    icon: "ShoppingBag",
+    demoUrl: "https://repuestia-web.vercel.app",
+    repoUrl: "https://github.com/victorx2/Repuestia",
+  },
+  {
     company: "Axones",
     location: "Planta de Empaque Flexible",
     role: "Full Stack · MES/ERP Architect",
     period: "Abr 2026 – Presente",
     points: [
-      "Sistema de producción e inventario: API REST Laravel 12 + SPA React 19/TypeScript (PWA) con OT, tablero de programación y MES por área (impresión, laminación, corte, montaje, tintas).",
-      "Compras, almacén, despacho, reportes PDF/Excel, roles por área y alertas operativas con CI/CD continuo.",
-      "Demo pública en Cloudflare Pages + API en Render (entra en /; cold start 1–2 min). Resultado: MES/ERP operativo con recorrido de producto.",
+      "Qué hice: Diseñé y construí un sistema integral de ejecución de manufactura (MES) y ERP especializado para plantas de empaque.",
+      "Retos y Soluciones: Coordinar una arquitectura desacoplada moderna combinando Laravel 12 con una Progressive Web App (PWA) en React 19, capaz de gestionar en tiempo real los módulos de producción, control por áreas, inventario de almacén y generación de reportes operativos complejos. Despliegue híbrido mediante Cloudflare Pages y API en Render.",
+      "Stack: Laravel 12, React 19 PWA, Cloudflare Pages, Render.",
     ],
     icon: "Cpu",
     logos: ["/logos/axones.png"],
@@ -56,9 +70,9 @@ export const experiences = [
     role: "Full Stack · Arquitecto de Sistemas",
     period: "2026",
     points: [
-      "Sistema operativo de planta (MVP): órdenes → programación → mezcla → extrusión → almacén → despacho → reportes.",
-      "Monorepo React 19 (Vite/TypeScript) + FastAPI (Python); SQLite en demo / MySQL en prod. Deploy Docker all-in-one en Render (nginx + API).",
-      "Demo pública sin login para validación comercial. Live: plasticos-la-disnatia.onrender.com (cold start ~1 min en free).",
+      "Qué hice: Desarrollé el MVP del sistema de operaciones para la planta, optimizando el flujo de trazabilidad industrial.",
+      "Retos y Soluciones: Integrar un frontend dinámico con React 19 conectado a un backend de alto rendimiento en FastAPI, empaquetado en Docker y desplegado en Render. Se diseñó una demo accesible sin login, gestionando estratégicamente los tiempos de cold start (~1 min) propios de la infraestructura gratuita.",
+      "Stack: React 19, FastAPI, Docker, Render.",
     ],
     icon: "Factory",
     logos: ["/logos/plasticos-dinastia.png"],
@@ -66,44 +80,29 @@ export const experiences = [
     repoUrl: "https://github.com/victorx2/plasticos-la-disnatia",
   },
   {
-    company: "Repuestia",
-    location: "Venezuela · Demo Vercel",
-    role: "Full Stack · Directorio Automotriz",
-    period: "2026 – Presente",
-    points: [
-      "Directorio B2C/B2B de repuestos: búsqueda por código o nombre, filtro por estado y locales cercanos para contactar por llamada o WhatsApp (sin precios en plataforma).",
-      "Self-serve para repuesteros, catálogo por local, carga CSV y panel operador para importar locales y stock a granel.",
-      "Monorepo React 19 + TypeScript + Vite + Supabase (Auth, Postgres, RLS). Demo: repuestia-web.vercel.app",
-    ],
-    icon: "ShoppingBag",
-    demoUrl: "https://repuestia-web.vercel.app",
-    repoUrl: "https://github.com/victorx2/Repuestia",
-  },
-  {
-    company: "Dynasty Marketing Agency",
-    location: "dynastymarketinga.com",
-    role: "Systems & Web Architect",
-    period: "May 2026 – Presente",
-    points: [
-      "Migración de HTML estático a Astro 5 modular: home, portafolio interactivo (15 casos) y panel /admin editable sin código.",
-      "Decap CMS con login GitHub, preview y publicación automática vía commits; deploy continuo en Vercel con dominio custom.",
-      "SEO técnico (sitemap, Open Graph, canonical) y OAuth serverless para edición no-code del equipo.",
-    ],
-    icon: "Code2",
-    logos: ["/logos/dynasty.png"],
-  },
-  {
     company: "ADF Jewelry · Antonio Freita",
     location: "Shopify · Dynasty Marketing",
     role: "E-Commerce · Shopify Theme (Bijou)",
     period: "2026",
     points: [
-      "Personalización del tema Bijou v1.2.3 (borrador) para joyería demi-fine ADF: hero, grillas tipo Tacori, craftsmanship e Instagram.",
-      "Identidad visual #600020 (burdeos), logos/assets ADF en Liquid/CSS/JS; desarrollo con Shopify CLI (pull / dev / push).",
-      "Solo storefront (tema). Horizon en vivo no se edita; publicar Bijou únicamente cuando esté listo.",
+      "Qué hice: Realicé la personalización avanzada y desarrollo de temas para tienda e-commerce de joyería.",
+      "Retos y Soluciones: Trabajé sobre un tema borrador aislado (#600020) usando Liquid y Shopify CLI para maquetar secciones comerciales a la medida (hero y grillas premium), garantizando un entorno de desarrollo seguro donde la tienda principal en vivo (Horizon) no sufriera ninguna interrupción.",
+      "Stack: Shopify Liquid, Shopify CLI, tema Bijou.",
     ],
     icon: "ShoppingBag",
     logos: ["/logos/dynasty.png"],
+  },
+  {
+    company: "Panadería La Dinastía",
+    location: "Acarigua · Edificio La Dinastía",
+    role: "Desarrollador Web",
+    period: "2026",
+    points: [
+      "Qué hice: Construí una landing page corporativa y comercial con enfoque mobile-first.",
+      "Retos y Soluciones: Desarrollé el sitio utilizando exclusivamente código nativo (HTML y CSS puro sin frameworks) para lograr un rendimiento de carga absoluto y una estética visual personalizada (\"estilo Amanecer\"). Se integraron CTAs directos para delivery, menús interactivos y conexión fluida con Instagram.",
+      "Stack: HTML, CSS (sin frameworks).",
+    ],
+    icon: "Building2",
   },
   {
     company: "Help Acopio · Red de Acopio",
@@ -111,9 +110,9 @@ export const experiences = [
     role: "Full Stack · Plataforma Humanitaria",
     period: "2026",
     points: [
-      "App full-stack para que centros publiquen suministros y ciudadanos los encuentren en mapa (estados, hospitales OSM, filtros).",
-      "Rutas /mapa, /crear y /panel admin: React 19 + Leaflet | Node/Express + MongoDB + JWT + Multer.",
-      "Modelo Centro con ubicación, contacto, suministros e imágenes; API geocode/hospitals y enfoque mobile-first.",
+      "Qué hice: Desarrollé una plataforma solidaria descentralizada de mapa interactivo y publicación de necesidades en Venezuela.",
+      "Retos y Soluciones: Sincronizar un mapa interactivo utilizando React y Leaflet (con mapas de OpenStreetMap) conectado a un backend robusto en Express y MongoDB para el procesamiento dinámico de reportes y gestión a través de un panel administrativo seguro.",
+      "Stack: React, Leaflet, Express, MongoDB, OpenStreetMap.",
     ],
     icon: "MapPin",
   },
@@ -123,12 +122,25 @@ export const experiences = [
     role: "Full Stack · Gestión Comercial / CxC",
     period: "Mar 2026 – Abr 2026",
     points: [
-      "App Laravel 12 de cuentas por cobrar en calle: maestros VE, facturas, cobranza (efectivo/pago móvil/transferencia), saldo a favor.",
-      "Estado de cuenta y reportes PDF (DomPDF), dashboard Chart.js, roles admin/operational y asistente UI.",
-      "Deploy Railway; UI marca Incapor. Repo ovavisionve/Millenium.",
+      "Qué hice: Diseñé y lancé el sistema web comercial para la gestión de cuentas por cobrar en calle (CxC).",
+      "Retos y Soluciones: Automatizar la emisión de facturas, control de cobranzas, generación automatizada de documentos en PDF y un panel de control con métricas visuales mediante Chart.js.",
+      "Stack: Laravel 12, PHP 8.2, MySQL, Tailwind CSS, Alpine.js, Railway.",
     ],
     icon: "Briefcase",
     logos: ["/logos/incapor.png"],
+  },
+  {
+    company: "Dynasty Marketing",
+    location: "dynastymarketinga.com",
+    role: "Architect · Sitio Corporativo & CMS",
+    period: "May 2026 – Presente",
+    points: [
+      "Qué hice: Arquitectura y desarrollo del sitio web corporativo de la agencia.",
+      "Retos y Soluciones: Implementar un flujo de contenido moderno basado en Astro 5 acoplado a un CMS sin cabecera (no-code con Decap), asegurando tiempos de carga ultra rápidos, despliegue continuo en Vercel y una óptima optimización de SEO técnico.",
+      "Stack: Astro 5, Decap CMS, Vercel.",
+    ],
+    icon: "Code2",
+    logos: ["/logos/dynasty.png"],
   },
   {
     company: "Rodaindustria Maracay C.A.",
@@ -136,9 +148,9 @@ export const experiences = [
     role: "Full Stack · E-Commerce & Automation",
     period: "Oct 2025 – Abr 2026",
     points: [
-      "Ecosistema digital operativo: catálogo WooCommerce (Avada), marcas SKF/FAG/FSKG, cotizador China y módulo de asesores técnicos.",
-      "Migraciones ERP (Odoo/Alegra), mantenimiento del sitio corporativo y flujos de automatización con IA (Kommo, Meta, Albato).",
-      "Resultado: migración fiscal sin pérdida y respuesta a leads Meta en <1s.",
+      "Qué hice: Administré la infraestructura tecnológica industrial, e-commerce y flujos de automatización de la empresa.",
+      "Retos y Soluciones: Sincronizar un e-commerce industrial en WooCommerce con sistemas ERP externos como Odoo y Alegra, además de configurar flujos automatizados de mensajería y atención mediante Kommo CRM y Meta Business.",
+      "Stack: WooCommerce, Odoo, Alegra, Kommo CRM, Meta Business.",
     ],
     icon: "Building2",
   },
@@ -148,9 +160,9 @@ export const experiences = [
     role: "Full Stack & Transactional Systems Developer",
     period: "Abr 2025 – Oct 2025",
     points: [
-      "Infraestructura PHP/JS para sorteos masivos: latencia controlada y operaciones críticas.",
-      "Algoritmos de asignación numérica, participantes distribuidos y validación de pasarelas de pago.",
-      "AWS optimizado para picos de concurrencia en sorteos en vivo 24/7.",
+      "Qué hice: Desarrollé la plataforma transaccional de sorteos masivos y selección automatizada de tickets/tokens para un cliente en Orlando, Florida.",
+      "Retos y Soluciones: Diseñar una arquitectura de base de datos eficiente y lógica MVC propia para resistir picos elevados de tráfico y garantizar alta concurrencia y disponibilidad operativa 24/7 en la nube de AWS.",
+      "Stack: PHP MVC, AWS, alta concurrencia 24/7.",
     ],
     icon: "Cloud",
   },
@@ -160,22 +172,11 @@ export const experiences = [
     role: "Full Stack · Sistemas Presupuestarios",
     period: "2025 – 2026",
     points: [
-      "Formulación y ejecución presupuestaria: partidas, compras, nómina, movimientos, ejecución y reportes PDF/Excel con control por roles.",
-      "Sustitución de Excel por trazabilidad centralizada, dashboards Highcharts y pruebas de caja blanca.",
-      "Tesis de grado / defensa para Ingeniero Informático.",
+      "Qué hice: Desarrollé el sistema informático institucional de gestión presupuestaria (SISPRE) para la Contraloría del Estado Aragua, el cual sirvió como tesis de grado para la carrera de Ingeniería Informática.",
+      "Retos y Soluciones: Diseñar bajo una estructura PHP MVC limpia un sistema financiero que cumpliera de forma estricta con las normativas legales de auditoría, control riguroso de partidas y trazabilidad institucional.",
+      "Stack: PHP MVC.",
     ],
     icon: "GraduationCap",
-  },
-  {
-    company: "iaTradeBot",
-    location: "Colombia · Remoto",
-    role: "Frontend Software Engineer · Financial Dashboard",
-    period: "Feb 2025 – Abr 2025",
-    points: [
-      "Dashboards de trading en tiempo real con React.js y data-mocking para desacoplar frontend del backend.",
-      "Auditorías de APIs, purge de legado y reducción de deuda técnica con Cursor.",
-    ],
-    icon: "TrendingUp",
   },
 ];
 
@@ -226,74 +227,152 @@ export const skillCategories = [
 
 export const projects = [
   {
+    slug: "repuestia",
     name: "Repuestia — Directorio de repuestos",
-    description:
-      "Busca por código/nombre, filtra por estado y contacta locales (tel/WhatsApp). React 19, Vite, Supabase, Vercel.",
     period: "2026 – Presente",
+    summary:
+      "Directorio de autopartes con búsqueda, filtros por estado y contacto WhatsApp.",
+    points: [
+      "Qué hice: Desarrollé un directorio web interactivo para la búsqueda y localización de autopartes y repuestos.",
+      "Retos y Soluciones: Implementé un motor de búsqueda instantánea por código y nombre, filtrado geográfico por estado y enlaces directos de contacto (teléfono y WhatsApp) con los locales.",
+      "Stack: React 19, Vite, Supabase, Vercel.",
+    ],
     demoUrl: "https://repuestia-web.vercel.app",
     repoUrl: "https://github.com/victorx2/Repuestia",
   },
   {
+    slug: "axones",
     name: "Axones — MES/ERP Planta de Empaque",
-    description:
-      "Laravel 12 + React 19 PWA: producción, MES por área, almacén y reportes. Demo en Cloudflare Pages + API Render.",
     period: "Abr 2026 – Presente",
+    summary:
+      "MES/ERP industrial: producción, áreas, almacén y reportes con Laravel 12 + React PWA.",
+    points: [
+      "Qué hice: Diseñé y construí un sistema integral de ejecución de manufactura (MES) y ERP especializado para plantas de empaque.",
+      "Retos y Soluciones: Arquitectura desacoplada Laravel 12 + React 19 PWA para producción, control por áreas, almacén y reportes en tiempo real. Despliegue híbrido: Cloudflare Pages + API en Render.",
+      "Stack: Laravel 12, React 19 PWA, Cloudflare Pages, Render.",
+    ],
     demoUrl: "https://axones.pages.dev/",
     repoUrl: "https://github.com/victorx2/Axones",
   },
   {
+    slug: "plasticos-la-dinastia",
     name: "Plásticos La Dinastía — Operación de Planta",
-    description:
-      "MVP React 19 + FastAPI en Docker/Render. Flujo planta trazable; demo sin login (cold start ~1 min).",
     period: "2026 · Acarigua",
+    summary:
+      "MVP de operaciones de planta con trazabilidad industrial en React 19 + FastAPI.",
+    points: [
+      "Qué hice: Desarrollé el MVP del sistema de operaciones de planta con flujo de trazabilidad industrial.",
+      "Retos y Soluciones: Frontend React 19 + backend FastAPI en Docker/Render; demo sin login gestionando el cold start (~1 min) de la infra gratuita.",
+      "Stack: React 19, FastAPI, Docker, Render.",
+    ],
     demoUrl: "https://plasticos-la-disnatia.onrender.com",
     repoUrl: "https://github.com/victorx2/plasticos-la-disnatia",
   },
   {
+    slug: "adf-jewelry",
     name: "ADF Jewelry · Shopify Bijou",
-    description:
-      "Tema Bijou borrador (#600020): Liquid/CLI, hero y grillas premium. Horizon en vivo no se toca.",
     period: "2026",
+    summary:
+      "Tema Shopify Bijou (borrador) con Liquid/CLI: hero y grillas premium sin tocar Horizon.",
+    points: [
+      "Qué hice: Personalización avanzada y desarrollo de tema e-commerce para joyería bijou.",
+      "Retos y Soluciones: Tema borrador aislado (#600020) con Liquid/CLI (hero y grillas premium) sin tocar la tienda Horizon en vivo.",
+      "Stack: Shopify Liquid, Shopify CLI, tema Bijou.",
+    ],
   },
   {
+    slug: "panaderia-la-dinastia",
     name: "Panadería La Dinastía",
-    description:
-      "Landing mobile-first (HTML + CSS único): estilo Amanecer, CTAs Delivery/Menú/IG. Sin frameworks.",
     period: "2026",
+    summary:
+      "Landing mobile-first estilo Amanecer en HTML/CSS puro con CTAs Delivery/Menú/IG.",
+    points: [
+      "Qué hice: Landing corporativa/comercial mobile-first con estilo Amanecer.",
+      "Retos y Soluciones: HTML + CSS puro (sin frameworks) para carga máxima; CTAs Delivery/Menú/Instagram.",
+      "Stack: HTML, CSS (sin frameworks).",
+    ],
   },
   {
+    slug: "help-acopio",
     name: "Help Acopio · Red de Acopio",
-    description:
-      "Mapa + publicación de necesidades (React/Leaflet + Express/MongoDB). Venezuela, OSM, panel admin.",
     period: "2026",
+    summary:
+      "Mapa solidario y publicación de necesidades en Venezuela (React, Leaflet, MongoDB).",
+    points: [
+      "Qué hice: Plataforma solidaria con mapa interactivo y publicación de necesidades en Venezuela.",
+      "Retos y Soluciones: React + Leaflet (OSM) sincronizado con Express/MongoDB y panel admin seguro.",
+      "Stack: React, Leaflet, Express, MongoDB, OpenStreetMap.",
+    ],
   },
   {
+    slug: "millennium-incaport",
     name: "Millennium · INCAPOR",
-    description:
-      "CxC en calle: Laravel 12, facturas, cobranza, PDFs y dashboard Chart.js en Railway.",
     period: "Mar 2026 – Abr 2026",
+    summary:
+      "CxC en calle: facturas, cobranza, PDFs y dashboard Chart.js en Laravel/Railway.",
+    points: [
+      "Qué hice: Sistema web comercial de cuentas por cobrar en calle (CxC).",
+      "Retos y Soluciones: Facturas, cobranza, PDFs automatizados y dashboard Chart.js en Railway.",
+      "Stack: Laravel 12, PHP 8.2, MySQL, Tailwind CSS, Alpine.js, Railway.",
+    ],
   },
   {
+    slug: "dynasty-marketing",
     name: "Dynasty Marketing · Astro 5 + Decap",
-    description: "Sitio corporativo con CMS no-code, Vercel y SEO técnico.",
     period: "May 2026 – Presente",
+    summary:
+      "Sitio corporativo Astro 5 + Decap CMS, Vercel y SEO técnico.",
+    points: [
+      "Qué hice: Arquitectura y desarrollo del sitio corporativo de la agencia.",
+      "Retos y Soluciones: Astro 5 + Decap CMS no-code, despliegue en Vercel y SEO técnico.",
+      "Stack: Astro 5, Decap CMS, Vercel.",
+    ],
   },
   {
+    slug: "rodaindustria",
     name: "Rodaindustria E-Commerce",
-    description: "WooCommerce industrial, Odoo/Alegra y automatización Kommo + Meta.",
     period: "Oct 2025 – Abr 2026",
+    summary:
+      "WooCommerce industrial sincronizado con Odoo/Alegra y automatización Kommo + Meta.",
+    points: [
+      "Qué hice: Infraestructura e-commerce industrial y automatización comercial.",
+      "Retos y Soluciones: WooCommerce sincronizado con Odoo/Alegra; flujos Kommo CRM + Meta Business.",
+      "Stack: WooCommerce, Odoo, Alegra, Kommo CRM, Meta Business.",
+    ],
   },
   {
+    slug: "turifadigital",
     name: "TurifaDigital.org",
-    description: "Plataforma transaccional de sorteos masivos en AWS con alta concurrencia 24/7.",
     period: "Abr 2025 – Oct 2025",
+    summary:
+      "Plataforma de sorteos masivos en AWS con alta concurrencia 24/7.",
+    points: [
+      "Qué hice: Plataforma transaccional de sorteos masivos y selección de tickets/tokens (Orlando, FL).",
+      "Retos y Soluciones: Arquitectura de BD y MVC propia para picos de tráfico y disponibilidad 24/7 en AWS.",
+      "Stack: PHP MVC, AWS, alta concurrencia 24/7.",
+    ],
   },
   {
+    slug: "sispre",
     name: "SISPRE — Contraloría",
-    description: "Sistema presupuestario institucional PHP MVC; tesis de Ingeniería Informática.",
     period: "2025 – 2026",
+    summary:
+      "Sistema presupuestario institucional PHP MVC; tesis de Ingeniería Informática.",
+    points: [
+      "Qué hice: Sistema presupuestario institucional (SISPRE) para la Contraloría del Estado Aragua; tesis de Ingeniería Informática.",
+      "Retos y Soluciones: PHP MVC limpio con auditoría, control de partidas y trazabilidad normativa.",
+      "Stack: PHP MVC.",
+    ],
   },
 ];
+
+export function getProjectBySlug(slug: string) {
+  return projects.find((p) => p.slug === slug);
+}
+
+export function getProjectSlugs() {
+  return projects.map((p) => p.slug);
+}
 
 export const alliances = [
   {
@@ -385,22 +464,15 @@ export const metrics = [
 ];
 
 export const availability = {
-  status: "Capacidad parcial",
-  format: "Contratos largos · Remoto",
-  model: "Retainer arquitectura · No $/hora",
-  response: "< 24h · Zona América",
-  headline: "Si hay un sistema que debe ejecutarse sin intervención.",
-  cta: "Hablemos: empresa + problema + plazo.",
-  workWith: [
-    "Founders y CTOs con operación real",
-    "Contratos largos (≥ 3 meses) con stack que importa",
-    "ERP, CRM, transaccional y automatización con datos críticos",
+  status: "Disponible a media jornada",
+  intro:
+    "Estoy disponible para un proyecto adicional remoto. Diseño y construyo sistemas de operación real: ERP, CRM, e-commerce y automatización.",
+  facts: [
+    "Trabajo remoto, preferiblemente contratos de 3 meses o más.",
+    "Cobro por proyecto o por retainer de arquitectura (no por hora suelta).",
+    "Respondo en menos de 24 horas (zona América).",
   ],
-  workWithout: [
-    "Solo una landing bonita sin arquitectura",
-    "Presupuesto por hora junior sin alcance definido",
-    "Mock eterno vendido como MVP",
-  ],
+  askFor: "Al contactarme, indícame: empresa, problema y plazo aproximado.",
 };
 
 export const highlightSkills = [
