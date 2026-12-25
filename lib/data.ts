@@ -2,9 +2,9 @@ export const profile = {
   name: "Víctor A. Carrillo B.",
   tagline: "Arquitecto de Sistemas y Automatización",
   title:
-    "Ingeniero de software especializado en MES/ERP industrial, e-commerce y plataformas comerciales. Partner tecnológico de Dynasty Marketing y Ova Vision.",
+    "MES/ERP, e-commerce y automatización comercial. Partner de Dynasty Marketing y Ova Vision.",
   summary:
-    "Arquitecto de Sistemas y Automatización (HOSAI · VIC-ARX). Metodología orientada a traducir procesos reales de planta y negocio en sistemas digitales, con rigurosidad técnica y despliegue en producción. Desarrollo acelerado asistido por IA (Cursor Pro, Claude). Partner tecnológico de Dynasty Marketing y Ova Vision; disponibilidad parcial para contratos largos remoto desde Venezuela.",
+    "Paso procesos reales de planta y negocio a sistemas en producción. Laravel, FastAPI, React. Remoto desde Venezuela · contratos largos.",
   location: "Venezuela · Remote",
   availability: "Parcial · Contratos largos",
   focus: "Automatización · ERP · IA",
@@ -18,6 +18,16 @@ export const profile = {
     { label: "Visitas", value: "1.2k", icon: "Eye" },
   ],
 };
+
+/** Featured on home — quality over quantity */
+export const featuredProjectSlugs = [
+  "axones",
+  "plasticos-la-dinastia",
+  "repuestia",
+  "millennium-incaport",
+  "dynasty-marketing",
+  "rodaindustria",
+] as const;
 
 export const contact = {
   phone: "+58 412.457.8781",
@@ -374,6 +384,12 @@ export function getProjectSlugs() {
   return projects.map((p) => p.slug);
 }
 
+export function getFeaturedProjects() {
+  return featuredProjectSlugs
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter((p): p is (typeof projects)[number] => Boolean(p));
+}
+
 export const alliances = [
   {
     name: "Dynasty Marketing",
@@ -394,23 +410,27 @@ export const alliances = [
 
 export const services = [
   {
-    title: "Arquitectura ERP / MES",
-    description: "Laravel, FastAPI, React PWA y sistemas de planta listos para operación real.",
+    id: "mes",
+    title: "ERP / MES de planta",
+    description: "Producción, almacén y reportes en Laravel o FastAPI + React PWA.",
     icon: "Database",
   },
   {
-    title: "Automatización CRM & Meta",
-    description: "Kommo, Albato, agentes IA y canales WhatsApp / Instagram / Facebook.",
+    id: "crm",
+    title: "CRM y automatización",
+    description: "Kommo, Albato, Meta y WhatsApp sin perder leads.",
     icon: "Bot",
   },
   {
-    title: "E-Commerce & Integraciones",
-    description: "Shopify, WooCommerce, Odoo/Alegra y sync de catálogo en producción.",
+    id: "ecommerce",
+    title: "E-commerce e integraciones",
+    description: "Shopify, WooCommerce, Odoo/Alegra y sync de catálogo.",
     icon: "Code2",
   },
   {
-    title: "Infraestructura & CI/CD",
-    description: "Docker, AWS, Vercel, Render y pipelines sin deploys manuales.",
+    id: "infra",
+    title: "Infra y CI/CD",
+    description: "Docker, Vercel, Render, AWS. Deploys sin ritual manual.",
     icon: "Cloud",
   },
 ];
@@ -466,13 +486,13 @@ export const metrics = [
 export const availability = {
   status: "Disponible a media jornada",
   intro:
-    "Estoy disponible para un proyecto adicional remoto. Diseño y construyo sistemas de operación real: ERP, CRM, e-commerce y automatización.",
+    "Un cupo remoto más: ERP, CRM, e-commerce o automatización en producción.",
   facts: [
-    "Trabajo remoto, preferiblemente contratos de 3 meses o más.",
-    "Cobro por proyecto o por retainer de arquitectura (no por hora suelta).",
-    "Respondo en menos de 24 horas (zona América).",
+    "Remoto · preferencia 3+ meses.",
+    "Proyecto o retainer (no hora suelta).",
+    "Respuesta < 24 h (América).",
   ],
-  askFor: "Al contactarme, indícame: empresa, problema y plazo aproximado.",
+  askFor: "Empresa, problema y plazo. Listo.",
 };
 
 export const highlightSkills = [

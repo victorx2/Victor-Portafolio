@@ -27,6 +27,15 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+  color: #fff;
+}
+
 /* Grid sutil de fondo para profundidad */
 .bg-grid-pattern {
   background-image: linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
